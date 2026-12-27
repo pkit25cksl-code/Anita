@@ -1,0 +1,554 @@
+{
+ "site": {
+  "title": "Anita G.C: Makeup Artist Portfolio",
+  "description": "Founder and Lead Makeup Artist, Glorious Makeup Studio and Training Centre, Pokhara, Nepal",
+  "name": "Anita G.C"
+ },
+ "hero": {
+  "masthead": "ANITA",
+  "right": "Pokhara, Nepal",
+  "quote": "Great makeup does not hide a face.",
+  "strong": "It reveals it.",
+  "credit": "Anita G.C, Founder and Lead Makeup Artist\nGlorious Makeup Studio and Training Centre",
+  "seconds": 6,
+  "numbers": [
+   {
+    "value": "9",
+    "text": "years of professional experience in bridal makeup and education"
+   },
+   {
+    "value": "3,000+",
+    "text": "students trained and mentored"
+   }
+  ],
+  "covers": [
+   {
+    "name": "Wedding Day Look",
+    "image": {
+     "src": "/img/wedding-look.webp",
+     "w": 958,
+     "h": 1500,
+     "x": 0.443,
+     "y": 0.263,
+     "f": 0.452,
+     "cutout": true,
+     "wide": false
+    },
+    "wall": "#d3cbc3",
+    "masthead": "#a8121e"
+   },
+   {
+    "name": "Her Wedding Day",
+    "image": {
+     "src": "/img/wedding-day.webp",
+     "w": 932,
+     "h": 1500,
+     "x": 0.624,
+     "y": 0.245,
+     "f": 0.433,
+     "cutout": true,
+     "wide": true
+    },
+    "wall": "#1f2d60",
+    "masthead": "#e58e98"
+   },
+   {
+    "name": "Newari Bride",
+    "image": {
+     "src": "/img/newari2.webp",
+     "w": 938,
+     "h": 1500,
+     "x": 0.516,
+     "y": 0.187,
+     "f": 0.292,
+     "cutout": true,
+     "wide": false
+    },
+    "wall": "#e2a02a",
+    "masthead": "#8c101c"
+   },
+   {
+    "name": "Mehendi Look",
+    "image": {
+     "src": "/img/mehendi.webp",
+     "w": 716,
+     "h": 1500,
+     "x": 0.477,
+     "y": 0.163,
+     "f": 0.367,
+     "cutout": true,
+     "wide": false
+    },
+    "wall": "#1c5a57",
+    "masthead": "#f1d08a"
+   }
+  ]
+ },
+ "introduction": {
+  "show": true,
+  "title": "Introduction",
+  "lead": "I am Anita G.C, a bridal makeup artist, educator and pharmacist.",
+  "text": "For 9 years I have created looks that let a woman feel radiant and still completely herself.",
+  "bridge": "My work brings together",
+  "strong": "an artist’s eye,\na pharmacist’s knowledge\nand a teacher’s discipline.",
+  "name": "Gurung Bride",
+  "image": {
+   "src": "/img/gurung.webp",
+   "w": 1073,
+   "h": 1500,
+   "x": 0.531,
+   "y": 0.226,
+   "f": 0.364,
+   "cutout": true,
+   "wide": false
+  },
+  "wall": "#0f4a38"
+ },
+ "about": {
+  "show": true,
+  "title": "About me",
+  "lead": "I believe great makeup does not hide a face.",
+  "strong": "It reveals it.",
+  "paragraphs": [
+   "As the founder and lead makeup artist of Glorious Makeup Studio and Training Centre in Pokhara, I have had the privilege of preparing thousands of brides for one of the most photographed days of their lives. I have also taught more than 3,000 students, many of them taking their first steps into the beauty profession.",
+   "My pharmacy background sets my approach apart. I look beyond the packaging to the ingredients, and I consider skin type, sensitivity and comfort as carefully as colour and finish.",
+   "I aspire to collaborate with leading designers, uniting our visions and cultures to create timeless work that tells a story and stirs emotion across the world."
+  ],
+  "name": "Photoshoot Look",
+  "image": {
+   "src": "/img/photoshoot.webp",
+   "w": 1166,
+   "h": 1500,
+   "x": 0.455,
+   "y": 0.421,
+   "f": 0.532,
+   "cutout": true,
+   "wide": true
+  },
+  "wall": "#d3cbc3"
+ },
+ "skills": {
+  "show": true,
+  "title": "Personal skills",
+  "wall": "#a8121e",
+  "items": [
+   {
+    "title": "Bridal artistry",
+    "text": "Elegant, long-wearing looks tailored to each face, outfit and occasion."
+   },
+   {
+    "title": "Product and ingredient knowledge",
+    "text": "Informed product selection guided by my training as a pharmacist."
+   },
+   {
+    "title": "Skin-first preparation",
+    "text": "Thoughtful skin preparation for a fresh, refined finish."
+   },
+   {
+    "title": "Hair styling",
+    "text": "Trained skills that allow me to design hair and makeup as one complete look."
+   },
+   {
+    "title": "Teaching and mentoring",
+    "text": "Clear, patient and practical guidance for aspiring artists."
+   },
+   {
+    "title": "Leadership",
+    "text": "Running a studio and training centre while leading its creative work."
+   }
+  ]
+ },
+ "bridal": {
+  "show": true,
+  "title": "Bridal artistry",
+  "text": "Elegant, long-wearing looks tailored to each face, outfit and occasion."
+ },
+ "looks": {
+  "show": true,
+  "title": "Looks",
+  "items": [
+   {
+    "name": "Newari Bride",
+    "category": "Bridal",
+    "image": {
+     "src": "/img/newari1.webp",
+     "w": 1263,
+     "h": 1133,
+     "x": 0.551,
+     "y": 0.463,
+     "f": 0.427,
+     "cutout": true,
+     "wide": false
+    },
+    "wall": "#0f4a38",
+    "lip": "#e03249",
+    "cheek": "#fea796",
+    "eye": "#e5b5a9",
+    "featured": true,
+    "show": true
+   },
+   {
+    "name": "Newari Bride",
+    "category": "Bridal",
+    "image": {
+     "src": "/img/newari2.webp",
+     "w": 938,
+     "h": 1500,
+     "x": 0.516,
+     "y": 0.187,
+     "f": 0.292,
+     "cutout": true,
+     "wide": false
+    },
+    "wall": "#e2a02a",
+    "lip": "#cc4f73",
+    "cheek": "#edb8cc",
+    "eye": "#e7c3ce",
+    "featured": true,
+    "show": true
+   },
+   {
+    "name": "Gurung Bride",
+    "category": "Bridal",
+    "image": {
+     "src": "/img/gurung.webp",
+     "w": 1073,
+     "h": 1500,
+     "x": 0.531,
+     "y": 0.226,
+     "f": 0.364,
+     "cutout": true,
+     "wide": false
+    },
+    "wall": "#a8121e",
+    "lip": "#a4252f",
+    "cheek": "#cc9698",
+    "eye": "#ac837e",
+    "featured": true,
+    "show": true
+   },
+   {
+    "name": "Her Wedding Day",
+    "category": "Bridal",
+    "image": {
+     "src": "/img/wedding-day.webp",
+     "w": 932,
+     "h": 1500,
+     "x": 0.624,
+     "y": 0.245,
+     "f": 0.433,
+     "cutout": true,
+     "wide": true
+    },
+    "wall": "#1f2d60",
+    "lip": "#cd636b",
+    "cheek": "#faa4aa",
+    "eye": "#e69b93",
+    "featured": true,
+    "show": true
+   },
+   {
+    "name": "Reception Bride",
+    "category": "Reception",
+    "image": {
+     "src": "/img/reception-bride.webp",
+     "w": 723,
+     "h": 1500,
+     "x": 0.559,
+     "y": 0.184,
+     "f": 0.334,
+     "cutout": true,
+     "wide": false
+    },
+    "wall": "#d98a90",
+    "lip": "#d25773",
+    "cheek": "#f7b9c7",
+    "eye": "#895863",
+    "featured": true,
+    "show": true
+   },
+   {
+    "name": "Mehendi Look",
+    "category": "Mehendi",
+    "image": {
+     "src": "/img/mehendi.webp",
+     "w": 716,
+     "h": 1500,
+     "x": 0.477,
+     "y": 0.163,
+     "f": 0.367,
+     "cutout": true,
+     "wide": false
+    },
+    "wall": "#1c5a57",
+    "lip": "#bf5463",
+    "cheek": "#e18e91",
+    "eye": "#c9878b",
+    "featured": false,
+    "show": true
+   },
+   {
+    "name": "Hindu Nepali Bride",
+    "category": "Bridal",
+    "image": {
+     "src": "/img/hindu-nepali.webp",
+     "w": 734,
+     "h": 1500,
+     "x": 0.598,
+     "y": 0.145,
+     "f": 0.301,
+     "cutout": true,
+     "wide": false
+    },
+    "wall": "#e2a02a",
+    "lip": "#a54c52",
+    "cheek": "#e5afaf",
+    "eye": "#825b5c",
+    "featured": false,
+    "show": true
+   },
+   {
+    "name": "Slaying on her Reception",
+    "category": "Reception",
+    "image": {
+     "src": "/img/slaying.webp",
+     "w": 737,
+     "h": 1500,
+     "x": 0.663,
+     "y": 0.268,
+     "f": 0.45,
+     "cutout": true,
+     "wide": false
+    },
+    "wall": "#1f2d60",
+    "lip": "#e06973",
+    "cheek": "#fba2a5",
+    "eye": "#a87076",
+    "featured": false,
+    "show": true
+   },
+   {
+    "name": "Photoshoot Look",
+    "category": "Photoshoot",
+    "image": {
+     "src": "/img/photoshoot.webp",
+     "w": 1166,
+     "h": 1500,
+     "x": 0.455,
+     "y": 0.421,
+     "f": 0.532,
+     "cutout": true,
+     "wide": true
+    },
+    "wall": "#d3cbc3",
+    "lip": "#c3687a",
+    "cheek": "#cc6a5e",
+    "eye": "#d1979a",
+    "featured": false,
+    "show": true
+   },
+   {
+    "name": "Her Mehendi Look",
+    "category": "Mehendi",
+    "image": {
+     "src": "/img/mehendi-her.webp",
+     "w": 806,
+     "h": 1500,
+     "x": 0.402,
+     "y": 0.2,
+     "f": 0.414,
+     "cutout": true,
+     "wide": false
+    },
+    "wall": "#e0ae9f",
+    "lip": "#ea7b81",
+    "cheek": "#f08c8e",
+    "eye": "#ea958d",
+    "featured": false,
+    "show": true
+   },
+   {
+    "name": "Wedding Day Look",
+    "category": "Bridal",
+    "image": {
+     "src": "/img/wedding-look.webp",
+     "w": 958,
+     "h": 1500,
+     "x": 0.443,
+     "y": 0.263,
+     "f": 0.452,
+     "cutout": true,
+     "wide": false
+    },
+    "wall": "#d3cbc3",
+    "lip": "#e9324c",
+    "cheek": "#f59092",
+    "eye": "#e18f8a",
+    "featured": false,
+    "show": true
+   },
+   {
+    "name": "Her Reception Night",
+    "category": "Reception",
+    "image": {
+     "src": "/img/reception-night.webp",
+     "w": 934,
+     "h": 1500,
+     "x": 0.621,
+     "y": 0.295,
+     "f": 0.422,
+     "cutout": true,
+     "wide": true
+    },
+    "wall": "#9a1420",
+    "lip": "#da6770",
+    "cheek": "#fea5a8",
+    "eye": "#e59392",
+    "featured": false,
+    "show": true
+   },
+   {
+    "name": "Sheer Look Makeup",
+    "category": "Photoshoot",
+    "image": {
+     "src": "/img/sheer-look.webp",
+     "w": 854,
+     "h": 1500,
+     "x": 0.562,
+     "y": 0.442,
+     "f": 0.3,
+     "cutout": false,
+     "wide": false
+    },
+    "wall": "#8f9a94",
+    "lip": "#b25e60",
+    "cheek": "#efabb3",
+    "eye": "#c0867c",
+    "featured": false,
+    "show": true
+   },
+   {
+    "name": "Reception Look",
+    "category": "Reception",
+    "image": {
+     "src": "/img/reception2.webp",
+     "w": 796,
+     "h": 1474,
+     "x": 0.622,
+     "y": 0.221,
+     "f": 0.421,
+     "cutout": true,
+     "wide": false
+    },
+    "wall": "#0f4a38",
+    "lip": "#b95b66",
+    "cheek": "#e8abab",
+    "eye": "#876667",
+    "featured": false,
+    "show": true
+   },
+   {
+    "name": "Traditional Bride",
+    "category": "Bridal",
+    "image": {
+     "src": "/img/traditional.webp",
+     "w": 1000,
+     "h": 1500,
+     "x": 0.43,
+     "y": 0.315,
+     "f": 0.3,
+     "cutout": false,
+     "wide": false
+    },
+    "wall": "#4a0911",
+    "lip": "#b52b3d",
+    "cheek": "#e2a8b6",
+    "eye": "#a67982",
+    "featured": false,
+    "show": true
+   }
+  ]
+ },
+ "skin": {
+  "show": true,
+  "title": "Skin-first preparation",
+  "text": "Thoughtful skin preparation for a fresh, refined finish.",
+  "name": "Sheer Look Makeup",
+  "note": "Colours sampled from this photograph",
+  "image": {
+   "src": "/img/sheer-look.webp",
+   "w": 854,
+   "h": 1500,
+   "x": 0.562,
+   "y": 0.442,
+   "f": 0.3,
+   "cutout": false,
+   "wide": false
+  },
+  "lip": "#b25e60",
+  "cheek": "#efabb3",
+  "eye": "#c0867c"
+ },
+ "experience": {
+  "show": true,
+  "title": "Experience",
+  "role": "Founder and Lead Makeup Artist",
+  "place": "Glorious Makeup Studio and Training Centre, Pokhara",
+  "numbers": [
+   {
+    "value": "9 years",
+    "text": "of professional experience in bridal makeup and education"
+   },
+   {
+    "value": "Thousands",
+    "text": "Created bridal looks for thousands of brides."
+   },
+   {
+    "value": "3,000+",
+    "text": "Trained and mentored more than 3,000 students."
+   }
+  ],
+  "closing": "Lead the studio’s artistic direction, client experience and training.",
+  "image": {
+   "src": "/img/coin-necklace.webp",
+   "w": 848,
+   "h": 1500,
+   "x": 0.6,
+   "y": 0.6,
+   "f": 0.3,
+   "cutout": false,
+   "wide": false
+  }
+ },
+ "contact": {
+  "show": true,
+  "title": "Thank you",
+  "text": "Thank you for taking the time to know my work. I believe that my work will do justice to your beautiful craftsmanship, and that the masterpieces we create together will tell a compelling and memorable story.",
+  "signature": "Anita G.C",
+  "available": "Available to discuss designer collaborations, fashion shows, campaigns and editorial shoots.",
+  "topics": [
+   "Designer collaboration",
+   "Fashion show",
+   "Campaign",
+   "Editorial shoot",
+   "Bridal makeup",
+   "Makeup training"
+  ],
+  "phone": "+977 9866007018",
+  "email": "gcanita1@gmail.com",
+  "instagram": "https://www.instagram.com/glorious_makeupstudio/",
+  "address": "Glorious Makeup Studio and Training Centre\nPokhara, Nepal",
+  "name": "Traditional Bride",
+  "image": {
+   "src": "/img/traditional.webp",
+   "w": 1000,
+   "h": 1500,
+   "x": 0.43,
+   "y": 0.315,
+   "f": 0.3,
+   "cutout": false,
+   "wide": false
+  },
+  "wall": "#4a0911"
+ }
+}
