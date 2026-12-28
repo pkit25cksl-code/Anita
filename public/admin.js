@@ -6,7 +6,7 @@ let C, SEED, enquiries = [], canUndo, tab = 'enquiries', dirty = false, tt
 const say = (msg, bad) => { toast.textContent = msg; toast.className = bad ? 'bad' : ''; clearTimeout(tt); tt = setTimeout(() => toast.textContent = '', bad ? 9000 : 4000) }
 const api = async (path, method = 'GET', body) => {
   let r; try { r = await fetch('/api/' + path, { method, body: body instanceof Blob ? body : body && JSON.stringify(body) }) } catch { throw Error('No connection to the website. Please try again.') }
-  const j = await r.json(); if (!r.ok) { if (r.status === 401) gate(); throw Error(j.error) } return j
+  const j = await r.json().catch(() => ({ error: 'The website did not answer properly. Please try again.' })); if (!r.ok) { if (r.status === 401) gate(); throw Error(j.error) } return j
 }
 const act = fn => async e => { e?.preventDefault?.(); const b = e?.submitter || e?.currentTarget; if (b) b.disabled = true; try { await fn(e) } catch (x) { say(x.message, true) } if (b) b.disabled = false }
 
@@ -62,8 +62,11 @@ async function prepare(file) {
   const cutout = clear > w0 * h0 * .05 && x1 > x0
   if (!cutout) { x0 = y0 = 0; x1 = w0 - 1; y1 = h0 - 1 }
   const sx = x0 / k0, sy = y0 / k0, sw = Math.min(bmp.width - sx, (x1 - x0 + 1) / k0), sh = Math.min(bmp.height - sy, (y1 - y0 + 1) / k0), k = Math.min(1, 1500 / Math.max(sw, sh))
-  const c = draw(sx, sy, sw, sh, Math.round(sw * k), Math.round(sh * k)), blob = (type, q) => new Promise(r => c.toBlob(r, type, q))
-  let b = await blob('image/webp', .85); if (b.type !== 'image/webp') b = await blob(cutout ? 'image/png' : 'image/jpeg', .87)
+  let c, b
+  for (let size = k; !b || b.size > 4e6; size *= .85) { // Safari can only save cutouts as PNG, which may need another step down
+    c = draw(sx, sy, sw, sh, Math.round(sw * size), Math.round(sh * size)); const blob = (type, q) => new Promise(r => c.toBlob(r, type, q))
+    b = await blob('image/webp', .85); if (b.type !== 'image/webp') b = await blob(cutout ? 'image/png' : 'image/jpeg', .87)
+  }
   return { blob: b, w: c.width, h: c.height, cutout, wide: cutout && Math.max(...side) > h0 * .06 }
 }
 function photo(o, k, text) {
@@ -99,7 +102,7 @@ function draw() {
     h('aside', {}, h('h1', { textContent: C.site.name }), link('enquiries'), h('hr'), ...Object.keys(TABS).map(link), h('hr'), link('password'), h('button', { textContent: 'Log out', onclick: act(async () => { if (dirty && !confirm('You have changes that are not saved. Log out anyway?')) return; dirty = false; await api('logout', 'POST'); gate() }) })),
     h('div', {}, h('div', { className: 'bar' }, h('h2', { textContent: names[tab] }), h('a', { href: '/', target: '_blank', textContent: 'View website' }),
       editing || dirty ? h('button', { textContent: 'Undo last save', disabled: !canUndo, onclick: act(async () => { if (!confirm('Go back to the version before your last save?')) return; await api('undo', 'POST'); dirty = false; await load(); say('The earlier version is back on the website.') }) }) : null,
-      editing || dirty ? h('button', { id: 'save', className: 'main', textContent: 'Save changes', disabled: !dirty, onclick: async e => { const b = e.currentTarget; b.disabled = true; try { await api('content', 'PUT', C); dirty = false; canUndo = true; say('Saved. The website is updated.'); draw() } catch (x) { b.disabled = false; say(x.message[0].toUpperCase() + x.message.slice(1), true) } } }) : null),
+      editing || dirty ? h('button', { id: 'save', className: 'main', textContent: 'Save changes', disabled: !dirty, onclick: async e => { const b = e.currentTarget; b.disabled = true; try { await api('content', 'PUT', C); dirty = false; canUndo = true; say('Saved. The website shows it within a minute.'); draw() } catch (x) { b.disabled = false; say(x.message[0].toUpperCase() + x.message.slice(1), true) } } }) : null),
       h('div', { className: 'form' }, ...(tab === 'enquiries' ? enquiryPage() : tab === 'password' ? passwordPage() : fields(C[tab], SEED[tab], tab)).filter(Boolean)))))
 }
 async function load() { ({ content: C, seed: SEED, enquiries, canUndo } = await api('state')); draw() }
