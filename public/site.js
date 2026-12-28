@@ -1,5 +1,5 @@
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)]
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(max-width: 700px)')
 document.documentElement.classList.add('js')
 
 // Header and menu
@@ -17,7 +17,7 @@ hero.style.setProperty('--secs', secs + 's')
 const fit = () => { // the masthead always runs edge to edge
   const s = $('.mast span'); if (!s) return
   hero.style.removeProperty('--ms')
-  const g = parseFloat(getComputedStyle($('.base')).left), size = parseFloat(getComputedStyle(s).fontSize)
+  const g = parseFloat(getComputedStyle(top_).paddingLeft), size = parseFloat(getComputedStyle(s).fontSize)
   hero.style.setProperty('--ms', Math.min(size * (innerWidth - 2 * g) / s.getBoundingClientRect().width, innerHeight * .82) + 'px')
 }
 const paintHeader = () => { const c = covers[now] && getComputedStyle(covers[now]); if (!c) return; for (const el of [hero, top_]) el.style.setProperty('--hero-on', c.getPropertyValue('--on')); hero.style.setProperty('--hero-mast', c.getPropertyValue('--mast')) }
@@ -41,6 +41,19 @@ fit(); document.fonts.ready.then(fit); addEventListener('resize', fit); paintHea
 addEventListener('load', () => covers.forEach(c => $('img', c)?.setAttribute('loading', 'eager')))
 if (!still && matchMedia('(hover: hover)').matches) hero.onpointermove = e => { hero.style.setProperty('--px', e.clientX / innerWidth * 2 - 1); hero.style.setProperty('--py', e.clientY / innerHeight * 2 - 1) }
 
+// Phone: swipe the cover, tap a skill to read about it, read the rest of About
+const swipe = (el, go_) => {
+  let x, y
+  el.addEventListener('touchstart', e => { [x, y] = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : [] }, { passive: true })
+  el.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; if (Math.abs(dx) > 45 && Math.abs(dx) > 1.6 * Math.abs(dy)) go_(dx < 0 ? 1 : -1) }, { passive: true })
+}
+if (covers.length > 1) swipe(hero, d => { if (phone.matches) go((now + d + covers.length) % covers.length) })
+const skills = $$('.skills details')
+const fold = () => skills.forEach(d => { d.open = !phone.matches; $('summary', d).tabIndex = phone.matches ? 0 : -1 })
+fold(); phone.addEventListener('change', fold)
+const more = $('.more')
+if (more) more.onclick = () => { const all = $('.cols').classList.toggle('all'); more.setAttribute('aria-expanded', all); more.textContent = all ? 'Read less' : 'Read more' }
+
 // Things that happen once, when you reach them
 const count = el => {
   const m = /^([\d,]+)(.*)$/s.exec(el.textContent); if (!m || still) return
@@ -49,9 +62,8 @@ const count = el => {
   const step = t => { const k = Math.min(1, (t - t0) / 1500); el.innerHTML = k < 1 ? Math.round(end * (1 - (1 - k) ** 3)).toLocaleString('en') + rest_ : full; if (k < 1) requestAnimationFrame(step) }
   requestAnimationFrame(step)
 }
-const seen = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; seen.unobserve(e.target); e.target.classList.add('in'); if (e.target.matches('[data-count]')) count(e.target) }), { threshold: .3 })
-$$('.about .stage, .skin .paint, [data-count]').forEach(el => seen.observe(el))
-const about = $('.about .stage'); if (about) new MutationObserver((_, o) => { about.parentElement.classList.add('in'); o.disconnect() }).observe(about, { attributeFilter: ['class'] })
+const seen = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; seen.unobserve(e.target); e.target.classList.add('in'); e.target.closest('.about')?.classList.add('in'); if (e.target.matches('[data-count]')) count(e.target) }), { threshold: .3 })
+$$('.about .stage, .about .strong, .skin .paint, [data-count]').forEach(el => seen.observe(el))
 // Halos and coins rest while they are off screen
 const rest = new IntersectionObserver(es => es.forEach(e => $$('.turn, .orbit', e.target).concat($$('.garland img', e.target)).forEach(a => a.style.animationPlayState = e.isIntersecting ? '' : 'paused')))
 $$('.intro, .bridal, .skills').forEach(s => rest.observe(s))
@@ -66,7 +78,16 @@ const showKind = kind => {
   for (let k = 0; k < big; k++) list[n === 6 ? k : 1 + Math.floor(k * n / big)].classList.add('lead-card')
   const grid = $('.grid'); if (grid) { grid.classList.toggle('few', n < 4); grid.style.setProperty('--count', n) }
   $$('.filter button').forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === kind))
+  if (grid) { grid.scrollLeft = 0; place() }
 }
+// On a phone the looks are a gallery you swipe: say which one is in the middle
+const place = () => {
+  const l = cards.filter(c => !c.hidden), mid = innerWidth / 2
+  const n = l.findIndex(c => c.getBoundingClientRect().right > mid), at = n < 0 ? l.length - 1 : n
+  l.forEach((c, i) => c.classList.toggle('mid', i === at)) // only this one shows its name
+  $('.place').textContent = `${at + 1} / ${l.length}`
+}
+$('.grid')?.addEventListener('scroll', place, { passive: true })
 showKind('')
 $('.filter')?.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return
@@ -99,6 +120,7 @@ document.addEventListener('click', e => {
 $('.prev').onclick = () => step(-1); $('.next').onclick = () => step(1); $('.close').onclick = () => view.close()
 view.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1) })
 view.addEventListener('close', () => history.replaceState(null, '', location.pathname))
+swipe(view, d => { if (phone.matches) step(d) })
 const linked = location.hash && cards.find(c => '#' + c.id === location.hash); if (linked) show(linked)
 
 // Enquiry

@@ -34,6 +34,12 @@ dd { margin: 0 }
 .orbit img { position: absolute; --s: calc(var(--fw) * .19); width: var(--s); height: var(--s); left: calc(var(--s) / -2); top: calc(var(--s) / -2); transform: rotate(calc(var(--i) * 360deg / 28)) translateY(calc(var(--fw) * -.95)); filter: drop-shadow(0 3px 3px rgb(0 0 0 / .45)) }
 @keyframes turn { to { transform: rotate(1turn) } }
 
+.shot { position: absolute; inset: 0 }
+.more, .place { display: none }
+summary { list-style: none }
+summary::-webkit-details-marker { display: none }
+@media (min-width: 701px) { .skills summary { pointer-events: none } }
+
 /* Header */
 .top { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--g); height: 68px; color: var(--hero-on, var(--ink)); transition: background-color .4s, color .4s }
 .top.solid, .top.open { background: var(--deep); color: var(--ivory) }
@@ -262,5 +268,137 @@ footer { display: flex; justify-content: space-between; gap: 24px; padding: 30px
   .view .stage .fig { --fw: min(40cqw, 32cqh) }
   .close { position: fixed; top: 12px; right: 12px; background: var(--ivory); padding: 12px 16px; border-radius: 3px; z-index: 2 }
 }
-@media (max-width: 560px) { .skills ul, form { grid-template-columns: 1fr } .ask { flex: 1 0 100% } .ways { grid-template-columns: 1fr; gap: 18px } .experience dl div { grid-template-columns: 1fr; gap: 6px } .tag .shades { display: none } .lead-card .tag .shades { display: grid } }
+
+/* Phone: its own quiet layout. One photograph and a few words at a time, on plain ivory. */
+@media (max-width: 700px) {
+  :root { --g: 24px }
+  html { scroll-padding-top: 56px }
+  body { font-size: 16px; line-height: 1.6 }
+  h2 { font-size: 40px }
+  main { display: flex; flex-direction: column }
+  main > * { order: 5 }
+  .hero { order: 1 } .intro { order: 2 } .looks { order: 3 } .bridal { display: none } /* its five brides open the gallery */
+  .wall, .cover, .intro, .shot { background: radial-gradient(95% 70% at 50% 34%, color-mix(in srgb, var(--wall), #fff 13%), var(--wall) 72%, color-mix(in srgb, var(--wall), #000 7%)) }
+  .cut { filter: drop-shadow(-8px 8px 16px rgb(12 2 4 / .22)) }
+  .words { padding: 48px var(--g) 72px; align-items: center; text-align: center }
+  .words .cap { display: none }
+  .words p, .words dd, .skills p { text-wrap: balance }
+  .split { min-height: 0 }
+  .split .stage { height: 118vw; max-height: 76svh }
+
+  .top { height: 56px }
+  .top.solid, .top.open { background: var(--ivory); color: var(--ink) }
+  .name { font-size: 23px }
+  .js .menu { font-weight: 500; font-size: 16px; min-height: 44px }
+  .js nav { inset: 56px 0 0; height: calc(100dvh - 56px); justify-content: center; align-items: center; gap: 6px; padding: 0 var(--g) 72px; background: var(--ivory); color: var(--ink); font: 400 38px/1.2 'DM Serif Display', Georgia, serif; translate: 0 }
+  nav .cta, nav .cta:hover { margin: 0; padding: 10px 0; background: none; color: var(--red) }
+
+  .hero { display: flex; flex-direction: column; min-height: 540px; background: var(--ivory); color: var(--ink) }
+  .covers { position: relative; inset: auto; flex: 1 }
+  .cover::after { content: none }
+  .mast { inset: 58px 0 auto }
+  .hero .fig { --fw: min(53cqw, 36cqh); --cx: 52cqw; --cy: 55cqh }
+  .base { position: relative; inset: auto; display: block; padding: 26px var(--g) max(10px, env(safe-area-inset-bottom)); text-align: center; color: var(--ink) }
+  .quote { font-size: 19px }
+  .quote em { font-size: min(58px, 14.8vw); color: var(--red); margin-top: 2px }
+  .side p { display: none }
+  .picker { justify-content: center; align-items: center; gap: 10px; margin: 10px 0 0 }
+  .pick span { display: none }
+  .picker .pick { width: 30px; min-height: 44px; opacity: 1 }
+  .picker .pick::before { content: ''; position: absolute; inset: auto 0 21px; height: 2px; background: rgb(42 22 19 / .2) }
+  .picker .pick::after { inset: auto 0 21px; background: var(--red) }
+  .picker .pause { position: absolute; right: var(--g); font-size: 14px; font-weight: 400; min-width: 44px; text-align: right }
+
+  .intro h2 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  .intro .stage { height: 112vw }
+  .intro .stage .fig { --fw: 35cqw; --cy: 55cqh }
+  .intro .words { gap: 18px; padding-top: 40px; padding-bottom: 80px }
+  .intro .lead { font-size: 30px }
+  .intro .words > p:not([class]) { font-size: 16px; max-width: 19em }
+  .intro .bridge { margin: 0; padding-top: 28px }
+  .big { font-size: 28px; line-height: 1.25 }
+
+  .looks { padding: 76px 0 72px }
+  .bar { flex-direction: column; align-items: center; gap: 12px; padding: 0 0 22px }
+  .filter { flex-wrap: nowrap; justify-content: safe center; gap: min(17px, 3vw); max-width: 100%; overflow-x: auto; scrollbar-width: none; padding: 0 var(--g) }
+  .filter button { flex: none; font-size: 15px; font-weight: 400; border-bottom-width: 1px; min-height: 44px }
+  .grid, .few { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 13vw }
+  .card, .few .card { flex: 0 0 74vw; aspect-ratio: auto; height: auto; container-type: normal; overflow: visible; background: none; color: var(--ink); scroll-snap-align: center }
+  .card::after { content: none }
+  .shot { position: relative; inset: auto; aspect-ratio: 3/4; max-height: 62svh; width: 100%; container-type: size; overflow: clip }
+  /* Half-length photos grow, up to a third, so every face sits at the same height */
+  .card .fig, .few .card .fig, .card:hover .fig { --fw: 40cqw; --cy: 43cqh; --w: clamp(var(--fw) / var(--f), (100cqh - var(--cy)) / ((1 - var(--y)) * var(--ar)), 1.34 * var(--fw) / var(--f)) }
+  .card .shot .fig.wide { --w: max(var(--fw) / var(--f), var(--cx) / var(--x), (100cqw - var(--cx)) / (1 - var(--x))) }
+  .card:hover .photo { scale: none }
+  .tag { position: static; justify-content: center; padding: 18px 0 0; color: var(--ink) }
+  .tag strong, .lead-card .tag strong { font-size: min(25px, 6vw) }
+  .js .tag { opacity: 0; transition: opacity .3s }
+  .js .mid .tag { opacity: 1 }
+  .tag .shades { display: none }
+  .place { display: block; text-align: center; font-size: 15px; color: #6d5a54; margin-top: 4px; font-variant-numeric: tabular-nums }
+
+  .about .stage .fig { --fw: 56cqw; --cx: 48cqw; --cy: 46cqh }
+  .kicker { font-weight: 500; font-size: 16px }
+  .about .lead { font-size: 31px; line-height: 1.14; margin-top: 10px }
+  .strong { font-size: min(66px, 16.6vw); margin: .1em 0 .36em }
+  .cols { columns: auto; margin: 0; max-width: 21em }
+  .js .cols:not(.all) p:nth-child(n+2) { display: none }
+  .js .more { display: block; min-height: 44px; padding: 0 4px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; color: var(--red); font-weight: 500 }
+
+  .skills { padding-bottom: 80px; text-align: center; background: linear-gradient(color-mix(in srgb, var(--wall), #000 9%), var(--wall) 30%) }
+  .garland { height: 84px; margin-bottom: 84px }
+  .skills ul { display: block; margin-top: 26px }
+  .skills li + li { border-top: 1px solid color-mix(in srgb, var(--on), transparent 78%) }
+  .skills summary { cursor: pointer; padding: 17px 0; min-height: 44px }
+  .skills h3 { font-size: 23px; margin: 0 }
+  .skills p { margin: -6px auto 0; padding-bottom: 20px; max-width: 19em }
+
+  .skin .stage { min-height: 0 }
+  .skin .lead2 { margin-top: 14px; font-size: 16px }
+  .paint { grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 34px 0 0 }
+  .paint .shade { flex-direction: column; gap: 10px }
+  .paint .smear { width: 100% }
+  .paint b { font-size: 18px }
+
+  .experience .stage { order: 0 }
+  .experience .words { order: 1 }
+  .experience .role { font-size: 22px; margin-top: 14px; max-width: 15em }
+  .experience dl { margin: 22px 0 14px }
+  .experience dl div { display: block; padding: 16px 0 }
+  .experience dt { font-size: min(62px, 15.8vw) }
+  .experience div:nth-child(n) dt { color: var(--red) }
+  .experience dd { max-width: 17em; margin: 6px auto 0 }
+
+  .contact { background: var(--wall) }
+  .contact .stage { display: none }
+  .contact .words { padding: 84px var(--g) 64px }
+  .contact .lead2 { font-size: 16px; margin-top: 16px; max-width: 21em }
+  .sign { font-size: 40px; margin: 22px 0 34px }
+  .ways { grid-template-columns: 1fr; gap: 18px; margin-bottom: 34px }
+  .ways dt { font-size: 14px }
+  .ways dd { font-size: 19px }
+  .contact .role { font-size: 21px; max-width: 16em }
+  form { grid-template-columns: minmax(0, 1fr); gap: 24px; text-align: left; margin-top: 44px }
+  label { gap: 0; font-size: 14px; font-weight: 400 }
+  input, select, textarea { padding: 8px 0; min-height: 46px; border-radius: 0; color: var(--on); background-color: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--on), transparent 45%); color-scheme: dark }
+  select, input[type=date] { appearance: none; text-align: left }
+  ::-webkit-date-and-time-value { text-align: left }
+  select { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23fbf4ea' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat 100% 50% }
+  option { color: var(--ink) }
+  form button, form button:hover { width: 100%; font-size: 17px; margin-top: 8px; background: var(--ivory); color: var(--deep) }
+  .status { font-size: 16px; text-align: center }
+  footer { display: block; text-align: center; padding: 28px var(--g) 36px; font-size: 14px; background: color-mix(in srgb, var(--deep), #000 12%) }
+  footer p + p { margin-top: 10px }
+
+  .view[open] { grid-template-rows: 60svh auto }
+  .view .words { padding: 26px var(--g) 32px; justify-content: flex-start }
+  .view .stage .fig { --fw: min(42cqw, 32cqh); --cy: 44cqh }
+  .view h2 { font-size: 36px }
+  .kind { font: 400 15px/1.4 'DM Sans', sans-serif; margin-bottom: 4px }
+  .view .paint { margin: 22px 0 24px }
+  .acts { width: 100%; justify-content: space-between; gap: 6px }
+  .ask, .ask:hover { flex: 1 0 100%; min-height: 50px; background: var(--red); color: var(--ivory) }
+  .prev, .next, .close { font-weight: 500 }
+  .close { text-decoration: none }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } html { scroll-behavior: auto } }

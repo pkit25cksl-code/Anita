@@ -49,6 +49,7 @@ export function render(c, { sent, origin } = {}) {
 <meta property="og:title" content="${esc(site.title)}">
 <meta property="og:description" content="${esc(site.description)}">
 ${origin && hero.covers[0] ? `<meta property="og:image" content="${esc(origin.replace(/\/$/, '') + hero.covers[0].image.src)}">` : ''}
+<meta name="theme-color" content="#fbf4ea" media="(max-width: 700px)">
 <meta name="theme-color" content="#4a0911">
 <link rel="icon" href="/img/coin2.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -113,6 +114,7 @@ ${about.show ? `<section class="about split" id="about">
     <p class="lead">${lines(about.lead)}</p>
     <p class="strong"><em>${esc(about.strong)}</em></p>
     <div class="cols">${about.paragraphs.map(p => `<p>${lines(p)}</p>`).join('')}</div>
+    ${about.paragraphs.length > 1 ? '<button class="more" aria-expanded="false">Read more</button>' : ''}
     <p class="cap">${esc(about.name)}</p>
   </div>
 </section>` : ''}
@@ -120,7 +122,7 @@ ${about.show ? `<section class="about split" id="about">
 ${skills.show ? `<section class="skills" id="skills" style="${wall(skills.wall)}">
   <div class="garland" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0Q50 200 100 0"/><path d="M0 0Q50 200 100 0"/></svg>${Array.from({ length: 21 }, (_, i) => { const u = i / 20; return `<img src="${coin(i)}" alt="" width="150" height="150" loading="lazy" style="left:${u * 100}%;top:${(400 * u * (1 - u)).toFixed(1)}%;--i:${i}">` }).join('')}</div>
   <h2>${esc(skills.title)}</h2>
-  <ul>${skills.items.map(s => `<li><h3>${esc(s.title)}</h3><p>${lines(s.text)}</p></li>`).join('')}</ul>
+  <ul>${skills.items.map(s => `<li><details open><summary><h3>${esc(s.title)}</h3></summary><p>${lines(s.text)}</p></details></li>`).join('')}</ul>
 </section>` : ''}
 
 ${looks.show ? `<section class="looks" id="looks">
@@ -128,10 +130,11 @@ ${looks.show ? `<section class="looks" id="looks">
   ${kinds.length > 1 ? `<div class="filter" role="group" aria-label="Filter looks">${['All', ...kinds].map((k, i) => `<button aria-pressed="${!i}" data-kind="${i ? esc(k) : ''}">${esc(k)}</button>`).join('')}</div>` : ''}</div>
   <div class="grid">${all.map(l => `
     <a class="card wall" id="${l.id}" href="#${l.id}" data-kind="${esc(l.category)}" data-name="${esc(l.name)}" style="${wall(l.wall)}">
-      ${fig(l.image, alt(l.name))}
+      <div class="shot">${fig(l.image, alt(l.name))}</div>
       <span class="tag"><strong>${esc(l.name)}</strong><span class="shades" aria-hidden="true">${shades(l)}</span></span>
     </a>`).join('')}
   </div>
+  <p class="place" aria-hidden="true"></p>
 </section>` : ''}
 
 ${skin.show ? `<section class="skin split" id="skin">
