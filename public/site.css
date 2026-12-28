@@ -1,0 +1,266 @@
+@property --fw { syntax: '<length>'; inherits: true; initial-value: 100px }
+:root { --red: #a8121e; --deep: #4a0911; --ivory: #fbf4ea; --ink: #2a1613; --gold: #f1d08a; --g: clamp(20px, 4.6vw, 76px); --out: cubic-bezier(.2, .7, .1, 1) }
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100% }
+body { font: 400 clamp(17px, 1.15vw, 20px)/1.55 'DM Sans', system-ui, sans-serif; color: var(--ink); background: var(--ivory); overflow-x: clip }
+h1, h2, h3, .lead, .big, .strong, .role, .quote, .sign, dt[data-count], .facts dt, .label, .tag strong, .kind, .name { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; line-height: 1.08; text-wrap: balance }
+h2 { font-size: clamp(46px, 6.4vw, 112px); letter-spacing: -.01em; line-height: 1 }
+img { display: block; max-width: none }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
+button, input, select, textarea { font: inherit; color: inherit }
+button { cursor: pointer; background: none; border: 0; padding: 0 }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; box-shadow: 0 0 0 3px var(--ink) }
+ul, dl { list-style: none; padding: 0 }
+dd { margin: 0 }
+.sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 30; background: var(--ink); color: #fff; padding: 12px 18px }
+.skip:focus { top: 12px }
+.cap { font-size: 15px; opacity: .85 }
+
+/* Walls, and brides placed by their face: --fw face width, --cx/--cy where its centre goes */
+.wall, .cover, .intro, .bridal .band .stage { background: radial-gradient(85% 75% at 62% 36%, color-mix(in srgb, var(--wall), #fff 11%), var(--wall) 52%, color-mix(in srgb, var(--wall), #0a0204 34%)) }
+.stage, .card, .cover { position: relative; container-type: size; overflow: clip }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.fig { position: absolute; inset: 0; --w: calc(var(--fw) / var(--f)); --below: calc((1 - var(--y)) * var(--ar) * var(--w)); --b: min(0px, 100cqh - var(--cy) - var(--below)); --fw: 40cqw; --cx: 50cqw; --cy: 42cqh }
+/* The photo's own sides are cropped: keep them at or past the edge, never floating */
+.wide { --w: max(calc(var(--fw) / var(--f)), calc(var(--cx) / var(--x)), calc((100cqw - var(--cx)) / (1 - var(--x)))) }
+.hero .fig.wide, .view .stage .fig.wide { --w: calc(var(--fw) / var(--f)); --cx: calc(100cqw - (1 - var(--x)) * var(--w)) }
+.view .stage .fig.wide { --w: max(calc(var(--fw) / var(--f)), 100cqw); --cy: max(40cqh, calc(var(--w) * var(--f) * 1.06)) }
+.cut { position: absolute; width: var(--w); height: auto; left: calc(var(--cx) - var(--x) * var(--w)); bottom: var(--b); filter: drop-shadow(-14px 12px 18px rgb(12 2 4 / .34)) }
+.ring { position: absolute; color: var(--line); left: var(--cx); bottom: calc(var(--b) + var(--below)); width: 0; height: 0 }
+.ring svg { position: absolute; --r: calc(var(--fw) * var(--big, 1.06)); width: calc(var(--r) * 2); height: calc(var(--r) * 2); left: calc(var(--r) * -1); top: calc(var(--r) * -1 - var(--fw) * .06) }
+.turn { animation: turn 120s linear infinite }
+.orbit { position: absolute; inset: 0; animation: turn 160s linear infinite reverse; translate: 0 calc(var(--fw) * -.06) }
+.orbit img { position: absolute; --s: calc(var(--fw) * .19); width: var(--s); height: var(--s); left: calc(var(--s) / -2); top: calc(var(--s) / -2); transform: rotate(calc(var(--i) * 360deg / 28)) translateY(calc(var(--fw) * -.95)); filter: drop-shadow(0 3px 3px rgb(0 0 0 / .45)) }
+@keyframes turn { to { transform: rotate(1turn) } }
+
+/* Header */
+.top { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--g); height: 68px; color: var(--hero-on, var(--ink)); transition: background-color .4s, color .4s }
+.top.solid, .top.open { background: var(--deep); color: var(--ivory) }
+.name { font-size: 26px; text-decoration: none }
+nav { display: flex; gap: clamp(18px, 2.4vw, 40px); align-items: center; font-size: 17px; font-weight: 500 }
+nav a { text-decoration: none; padding: 10px 0 }
+nav a:hover { text-decoration: underline }
+.menu { display: none }
+
+/* Cover */
+.hero { position: relative; height: 100svh; min-height: 620px; overflow: clip; color: var(--hero-on, var(--ink)) }
+.covers, .cover { position: absolute; inset: 0 }
+.cover { visibility: hidden; clip-path: inset(0 0 0 100%); z-index: 0 }
+.cover.on { visibility: visible; clip-path: inset(0); z-index: 2 }
+.js .cover.on { transition: clip-path 1.25s var(--out) }
+.cover.was { visibility: visible; clip-path: inset(0); z-index: 1 }
+.cover::after { content: ''; position: absolute; inset: 62% 0 0; background: linear-gradient(transparent, rgb(58 5 12 / .42) 34%, rgb(56 5 12 / .84) 68%, #35050d) }
+.mast { position: absolute; inset: 62px 0 auto; text-align: center; color: var(--mast); font: 400 var(--ms, min(calc((100cqw - 2 * var(--g)) / (var(--n) * .555)), 82cqh))/1 'DM Serif Display', Georgia, serif; letter-spacing: -.01em; white-space: nowrap }
+.hero .fig { --fw: min(39cqh, 29cqw); --cx: 60cqw; --cy: 49cqh; translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -8px); transition: translate .5s ease-out }
+.js .cover.on .fig { animation: arrive 1.5s var(--out) }
+@keyframes arrive { from { transform: translateX(9cqw) } }
+.facts { position: absolute; z-index: 3; left: var(--g); top: calc(62px + var(--ms, 30vw) * .885); display: flex; gap: 2.6vw; font-weight: 500; line-height: 1.35; font-size: clamp(15px, 1.15vw, 19px); pointer-events: none }
+.facts div { display: flex; align-items: center; gap: 14px }
+.facts dd { max-width: 13em }
+.plus { font: 500 .8em/1 'DM Sans', sans-serif }
+.facts dt { font-size: clamp(40px, 4.2vw, 76px); color: var(--hero-mast, var(--red)) }
+.base { position: absolute; z-index: 3; inset: auto var(--g) clamp(22px, 4svh, 40px); display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; color: #fff }
+.quote { font-size: clamp(22px, 2.1vw, 36px) }
+.quote em { display: block; font-size: 2.9em; line-height: 1; letter-spacing: -.01em }
+.side { text-align: right; font-size: 15px; font-weight: 500 }
+.picker { display: flex; gap: 20px; justify-content: flex-end; margin-bottom: 16px }
+.picker button { padding: 10px 0; font-size: 15px; font-weight: 500 }
+.pick { position: relative; opacity: .8 }
+.pick::after { content: ''; position: absolute; inset: auto 0 6px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: 0 }
+.pick[aria-current=true] { opacity: 1 }
+.pick[aria-current=true]::after { transform: none; animation: fill var(--secs) linear }
+.hero.held .pick::after { animation: none }
+@keyframes fill { from { transform: scaleX(0) } }
+
+/* Two-page spreads */
+.split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh }
+.words { padding: clamp(72px, 9vw, 150px) var(--g); display: flex; flex-direction: column; align-items: flex-start }
+.lead { font-size: clamp(27px, 2.7vw, 48px); line-height: 1.14 }
+.lead2 { font-size: clamp(19px, 1.5vw, 26px); max-width: 32em }
+.role { font-size: clamp(22px, 1.9vw, 33px); line-height: 1.2 }
+
+.intro { color: var(--on) }
+.intro h2, .intro .bridge { color: var(--line) }
+.intro .stage { overflow: visible; background: none }
+.intro .stage .fig { --fw: min(35cqw, 30cqh); --cy: 47cqh; --big: 1.34 }
+.intro .words { gap: 22px; max-width: 900px }
+.intro .words > p:not([class]) { font-size: clamp(18px, 1.35vw, 23px); max-width: 26em }
+.intro .bridge { margin-top: auto; padding-top: 48px }
+.big { font-size: clamp(30px, 3.4vw, 62px); font-style: italic; line-height: 1.16 }
+
+/* Five colours */
+.bridal { position: relative; background: color-mix(in srgb, var(--wall), #000 25%) }
+.bridal .title { position: absolute; z-index: 2; --in: clamp(18px, 1.7vw, 34px); left: var(--in); top: 96px; width: calc(17.2% - 1.4 * var(--in)); color: var(--on); pointer-events: none }
+.bridal h2 { color: var(--line); font-size: clamp(34px, 3.4vw, 66px); margin-bottom: 14px }
+.bridal .title p { font-size: clamp(16px, 1.15vw, 19px); line-height: 1.45 }
+.bands { display: flex; height: clamp(640px, 100svh, 1000px) }
+.band { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; text-decoration: none; color: var(--on); background: color-mix(in srgb, var(--wall), #000 16%); transition: flex-grow .7s var(--out) }
+.band .stage { flex: 1; overflow: clip }
+.band .fig { --fw: min(23cqh, 15vw); --cy: 40cqh; --big: 1.05; transition: --fw .7s var(--out) }
+.band:nth-child(5n+1) .fig { --cy: 72cqh }
+.band:nth-child(5n+2) .fig { --cy: 31cqh; --fw: min(18cqh, 11vw) }
+.band:nth-child(5n+4) .fig { --cy: 37cqh }
+.band:nth-child(5n) .fig { --cy: 29cqh; --fw: min(17cqh, 11vw) }
+.label { position: relative; font-size: clamp(21px, 1.75vw, 31px); text-align: center; padding: clamp(34px, 4.5svh, 52px) 8px clamp(26px, 4svh, 44px) }
+.label::before { content: ''; position: absolute; inset: 0; height: 34px; translate: 0 -17px; background: url(/img/coin-strip.webp) 50% 0/auto 100% repeat-x; filter: drop-shadow(0 3px 3px rgb(0 0 0 / .4)) }
+@media (hover: hover) {
+  .band:hover, .band:focus-visible { flex-grow: 1.75 }
+  .band:hover .fig, .band:focus-visible .fig { --fw: 26cqh }
+}
+.band:focus-visible { outline-offset: -5px; box-shadow: none }
+
+/* About: the red sheet hides the face, then reveals it */
+.about .stage .fig { --fw: max(57cqw, 42cqh); --cx: 47cqw; --cy: 46cqh }
+.about .stage { overflow: clip }
+.veil { position: absolute; inset: 0; background: linear-gradient(100deg, #8c101c, var(--red) 40%, #95111c); clip-path: inset(0 0 100%) }
+.js .about .veil { clip-path: inset(0); transition: clip-path 1.5s .35s var(--out) }
+.js .about .strong em { clip-path: inset(-10% 100% -20% -10%); transition: clip-path 1.2s .9s var(--out) }
+.js .about.in .veil { clip-path: inset(0 0 100%) }
+.js .about.in .strong em { clip-path: inset(-10% -10% -20% -10%) }
+.kicker { font: 600 18px/1.4 'DM Sans', sans-serif; letter-spacing: 0; color: var(--red) }
+.about .lead { font-size: clamp(36px, 4.1vw, 74px); line-height: 1.06; margin-top: 14px }
+.strong { color: var(--red); font-size: clamp(64px, 8.6vw, 156px); line-height: 1; white-space: nowrap; margin: .12em 0 .42em; position: relative; z-index: 2 }
+.strong em { display: inline-block }
+@media (min-width: 900px) { .strong { margin-left: calc(var(--g) * -1 - 6.5vw) } }
+.cols { columns: 2 250px; column-gap: 40px; margin-bottom: 40px }
+.cols p { break-inside: avoid; margin-bottom: 1em }
+.words > .cap { margin-top: auto }
+
+/* Skills */
+.skills { position: relative; overflow: clip; padding: 0 var(--g) clamp(80px, 9vw, 150px); color: var(--on); background: radial-gradient(80% 90% at 40% 30%, color-mix(in srgb, var(--wall), #fff 6%), color-mix(in srgb, var(--wall), #000 26%)) }
+.garland { position: relative; height: clamp(90px, 13vw, 210px); margin: -6px calc(var(--g) * -1) clamp(76px, 9vw, 140px) }
+.garland svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none }
+.garland path { vector-effect: non-scaling-stroke; stroke: #0b5a40; stroke-width: 11 }
+.garland path + path { stroke: #2f9a72; stroke-width: 8; stroke-dasharray: 2 3 }
+.garland img { position: absolute; --s: clamp(38px, 4.7vw, 78px); width: var(--s); height: var(--s); margin-left: calc(var(--s) / -2); transform-origin: 50% 0; filter: drop-shadow(0 5px 4px rgb(0 0 0 / .4)); animation: sway 3.4s ease-in-out calc(var(--i) * -.31s) infinite alternate }
+@keyframes sway { from { transform: rotate(-7deg) } to { transform: rotate(7deg) } }
+.skills h2 { color: var(--line) }
+.skills ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(38px, 4.5vw, 72px) clamp(28px, 4vw, 72px); margin-top: clamp(40px, 5vw, 80px) }
+.skills h3 { font-size: clamp(27px, 2.3vw, 40px); margin-bottom: 10px }
+.skills p { max-width: 26em }
+
+/* Looks */
+.looks { padding: clamp(72px, 8vw, 130px) 0 0 }
+.bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; padding: 0 var(--g) clamp(28px, 3vw, 48px) }
+.looks h2 { color: var(--red) }
+.filter { display: flex; flex-wrap: wrap; gap: 4px 28px }
+.filter button { padding: 10px 0; font-size: 19px; font-weight: 500; border-bottom: 3px solid transparent }
+.filter button:hover { border-color: rgb(168 18 30 / .35) }
+.filter [aria-pressed=true] { color: var(--red); border-color: var(--red) }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-flow: dense }
+.card { aspect-ratio: 3/4; color: var(--on); text-decoration: none; scroll-margin-top: 90px }
+.few { grid-template-columns: repeat(var(--count), 1fr) }
+.few .card { aspect-ratio: auto; height: min(88svh, 900px) }
+.few .card .fig { --fw: min(30cqw, 27cqh) }
+.card.lead-card { grid-area: span 2/span 2 }
+.card[hidden] { display: none }
+.card .fig { --fw: 38cqw; --cy: 41cqh; transition: --fw .6s var(--out) }
+.card:hover .fig { --fw: 42cqw }
+.card .photo { transition: scale .6s var(--out) }
+.card:hover .photo { scale: 1.04 }
+.card::after { content: ''; position: absolute; inset: 58% 0 0; background: linear-gradient(transparent, rgb(24 3 7 / .78)) }
+.card:focus-visible { outline-offset: -5px; box-shadow: none }
+.tag { position: absolute; z-index: 1; inset: auto 0 0; padding: clamp(12px, 1.5vw, 24px); display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; color: #fff }
+.tag strong { font-size: clamp(19px, 1.65vw, 29px) }
+.tag .smear { background-image: none }
+.lead-card .tag strong { font-size: clamp(26px, 2.8vw, 50px) }
+.tag .shades { display: grid; gap: 4px; flex: none }
+.tag .smear { width: clamp(34px, 3.4vw, 58px) }
+.shade { display: flex; align-items: center; gap: 24px }
+.smear { display: block; width: 100%; aspect-ratio: 900/250; background: var(--c); mask: var(--m) 0 0/100% 100%; background-image: var(--m); background-size: 100% 100%; background-blend-mode: hard-light }
+.eye { --m: url(/img/smear-eye.webp) } .cheek { --m: url(/img/smear-cheek.webp) } .lip { --m: url(/img/smear-lip.webp) }
+
+.skin h2, .experience h2 { color: var(--red) }
+.skin .stage { min-height: 100% }
+.paint { width: 100%; display: grid; gap: clamp(16px, 2vw, 30px); margin: clamp(32px, 4vw, 64px) 0 }
+.paint .smear { width: min(74%, 560px) }
+.paint b { font: 400 clamp(23px, 1.9vw, 32px)/1 'DM Serif Display', serif }
+.js .paint .smear { clip-path: inset(0 100% 0 0); transition: clip-path 1s calc(var(--d) * .28s + .2s) var(--out) }
+.js .in .paint .smear, .js .paint.in .smear { clip-path: inset(0) }
+.skin .lead2 { margin-top: 22px }
+
+.experience { grid-template-columns: 3fr 2fr }
+.experience .role { margin-top: 26px }
+.experience dl { width: 100%; margin: clamp(28px, 3.4vw, 56px) 0 }
+.experience dl div { display: grid; grid-template-columns: minmax(0, 1.6fr) 1fr; gap: 32px; align-items: center; padding: clamp(10px, 1.3vw, 22px) 0 }
+.experience dt { font-size: clamp(50px, 5.7vw, 108px); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap }
+.experience div:nth-child(3n+1) dt { color: #0f4a38 } .experience div:nth-child(3n+2) dt { color: var(--red) } .experience div:nth-child(3n) dt { color: #9a6406 }
+
+/* Contact */
+.contact { color: var(--on); background: radial-gradient(70% 60% at 75% 25%, color-mix(in srgb, var(--wall), #fff 7%), var(--wall)) }
+.contact .stage { position: sticky; top: 0; height: 100svh }
+.contact .stage .cap { position: absolute; left: var(--g); bottom: 24px; color: #fff }
+.contact h2, .contact .sign, .contact dt, .contact .role { color: var(--line) }
+.contact .lead2 { margin-top: 24px }
+.sign { font-size: clamp(38px, 3.6vw, 62px); margin: 26px 0 40px }
+.ways { display: grid; grid-template-columns: repeat(2, auto); gap: 24px 48px; margin-bottom: 40px }
+.ways dt { font-size: 15px }
+.ways dd { font-size: clamp(18px, 1.35vw, 23px); font-weight: 500; line-height: 1.35 }
+form { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px }
+label { display: grid; gap: 7px; font-size: 16px; font-weight: 500; align-content: start }
+.wide, form button, .status { grid-column: 1/-1 }
+input, select, textarea { width: 100%; padding: 13px 14px; font-size: 17px; font-weight: 400; color: var(--ink); background: var(--ivory); border: 1px solid transparent; border-radius: 3px; min-height: 52px }
+textarea { resize: vertical }
+.trap { position: absolute; left: -9999px }
+form button, .cta, .ask { background: var(--gold); color: var(--deep); font-weight: 600; border-radius: 3px; padding: 15px 28px }
+form button { justify-self: start; font-size: 18px }
+nav .cta { padding: 9px 18px }
+form button:hover, .cta:hover, .ask:hover { background: #ffe2a3 }
+form button:disabled { opacity: .6 }
+.status:empty { display: none }
+.status { font-size: 18px }
+footer { display: flex; justify-content: space-between; gap: 24px; padding: 30px var(--g); background: #35050d; color: var(--ivory); font-size: 16px }
+
+/* One look, opened */
+.view { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; background: var(--ivory); color: var(--ink) }
+.view[open] { display: grid; grid-template-columns: 1.15fr 1fr; animation: open .5s var(--out) }
+@keyframes open { from { opacity: 0; translate: 0 24px } }
+.view .stage .fig { --fw: min(34cqw, 27cqh); --cy: 40cqh; --big: 1.3 }
+.view .words { overflow: auto; padding-block: 28px; justify-content: safe center; position: relative }
+.view h2 { color: var(--red); font-size: clamp(42px, 5vw, 84px) }
+.kind { font-size: 24px; margin-bottom: 8px }
+.close { position: absolute; top: 22px; right: var(--g) }
+.close, .prev, .next { padding: 12px 4px; font-weight: 600; text-decoration: underline; text-underline-offset: .25em }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px }
+
+@media (max-width: 1100px) { .pick:not([aria-current=true]) span { display: none } .pick:not([aria-current=true]) { width: 26px } .pick::after { background: var(--gold) } .pick:not([aria-current=true])::before { content: ''; position: absolute; inset: auto 0 6px; height: 2px; background: #fff } .picker { align-items: flex-end } .picker button { min-height: 44px } }
+@media (max-width: 900px) {
+  .top { height: 60px }
+  .js .menu { display: block; font-weight: 600; padding: 12px 0 }
+  .js nav { position: fixed; inset: 60px 0 auto; flex-direction: column; align-items: flex-start; gap: 0; background: var(--deep); color: var(--ivory); padding: 8px var(--g) 28px; font-size: 24px; visibility: hidden; translate: 0 -12px; opacity: 0; transition: .25s }
+  .js .open nav { visibility: visible; translate: 0; opacity: 1 }
+  nav .cta { margin-top: 12px }
+  .hero { height: 100svh; min-height: 560px }
+  .mast { inset: 64px 0 auto }
+  .hero .fig { --fw: min(60cqw, 33cqh); --cx: 54cqw; --cy: 41cqh }
+  .facts { display: none }
+  .base { flex-direction: column; align-items: stretch; gap: 14px }
+  .side { text-align: left; display: flex; flex-direction: column-reverse }
+  .picker { justify-content: flex-start; margin: 6px 0 0 }
+  .quote em { font-size: clamp(50px, 16vw, 92px) }
+  .split, .experience { grid-template-columns: 1fr }
+  .split .stage, .contact .stage { position: relative; height: 112vw; max-height: 88svh; min-height: 0 }
+  .words { padding-block: 56px 64px }
+  .intro .stage { overflow: clip }
+  .intro .stage .fig { --cy: 56cqh; --fw: 34cqw }
+  .intro .bridge { padding-top: 20px }
+  .bridal { padding-top: 56px }
+  .bridal .title { position: static; width: auto; padding: 0 var(--g) 28px }
+  .bridal h2 { font-size: clamp(46px, 13vw, 84px) }
+  .bands { overflow-x: auto; scroll-snap-type: x mandatory; height: min(150vw, 82svh); scrollbar-width: none }
+  .band { flex: 0 0 74vw; scroll-snap-align: center }
+  .band:nth-child(n) .fig { --fw: 33vw; --cy: 42cqh }
+  .strong { font-size: 17.5vw }
+  .skills ul { grid-template-columns: 1fr 1fr }
+  .garland img:nth-of-type(even) { display: none }
+  .grid { grid-template-columns: 1fr 1fr }
+  .few .card { height: auto; aspect-ratio: 3/4 }
+  .experience .stage { order: 2 }
+  .view[open] { grid-template-columns: 1fr; grid-template-rows: 52svh auto; overflow: auto }
+  .view .words { overflow: visible; padding-block: 24px 40px }
+  .view .stage .fig { --fw: min(40cqw, 32cqh) }
+  .close { position: fixed; top: 12px; right: 12px; background: var(--ivory); padding: 12px 16px; border-radius: 3px; z-index: 2 }
+}
+@media (max-width: 560px) { .skills ul, form { grid-template-columns: 1fr } .ask { flex: 1 0 100% } .ways { grid-template-columns: 1fr; gap: 18px } .experience dl div { grid-template-columns: 1fr; gap: 6px } .tag .shades { display: none } .lead-card .tag .shades { display: grid } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } html { scroll-behavior: auto } }
